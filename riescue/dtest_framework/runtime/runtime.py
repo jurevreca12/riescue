@@ -142,32 +142,38 @@ class Runtime:
         Generate code for test passed.
         Used by AssemblyWriter to replace ;#test_passed() with the correct code.
         """
-        if self.test_priv != RV.RiscvPrivileges.MACHINE:
-            return [
-                "li x31, 0xf0000001  # Test Passed; Schedule test",
-                "ecall",
-            ]
         return [
-            "li t0, os_passed_addr",
-            "ld t1, 0(t0)",
-            "jr t1",
+            "li x31, 0xf0000001  # Test Passed; Schedule test",
         ]
+        #if self.test_priv != RV.RiscvPrivileges.MACHINE:
+        #    return [
+        #        "li x31, 0xf0000001  # Test Passed; Schedule test",
+        #        "ecall",
+        #    ]
+        #return [
+        #    "li t0, os_passed_addr",
+        #    "ld t1, 0(t0)",
+        #    "jr t1",
+        #]
 
     def test_failed(self) -> list[str]:
         """
         Generate code for test failed.
         Used by AssemblyWriter to replace ;#test_failed() with the correct code.
         """
-        if self.test_priv != RV.RiscvPrivileges.MACHINE:
-            return [
-                "li x31, 0xf0000002  # Test Failed; End test with fail",
-                "ecall",
-            ]
         return [
-            "li t0, os_failed_addr",
-            "ld t1, 0(t0)",
-            "jr t1",
+            "li x31, 0xf0000002  # Test Failed; End test with fail",
         ]
+        #if self.test_priv != RV.RiscvPrivileges.MACHINE:
+        #    return [
+        #        "li x31, 0xf0000002  # Test Failed; End test with fail",
+        #        "ecall",
+        #    ]
+        #return [
+        #    "li t0, os_failed_addr",
+        #    "ld t1, 0(t0)",
+        #    "jr t1",
+        #]
 
     def generate(self) -> Generator[tuple[str, Generator[str, Any, None]], Any, None]:
         """
