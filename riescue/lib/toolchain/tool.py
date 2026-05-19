@@ -190,6 +190,7 @@ class Compiler(Tool):
             compiler_opts=args.compiler_opts,
             compiler_march=march_override or args.compiler_march,
             test_equates=args.test_equates,
+            abi=args.compiler_mabi,
         )
 
     def _classify(self, process: subprocess.CompletedProcess, output_file: Optional[Path]):
